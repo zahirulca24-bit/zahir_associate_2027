@@ -1,104 +1,57 @@
 "use client"
-import type React from "react"
-import type { ComponentProps, ReactNode } from "react"
-import { motion, useReducedMotion } from "framer-motion"
-import { FacebookIcon, InstagramIcon, LinkedinIcon, YoutubeIcon } from "lucide-react"
-import Image from "next/image"
 
-interface FooterLink {
-  title: string
-  href: string
-  icon?: React.ComponentType<{ className?: string }>
-}
+import type { ReactNode } from "react"
+import Link from "next/link"
 
-interface FooterSection {
-  label: string
-  links: FooterLink[]
-}
-
-const footerLinks: FooterSection[] = [
+const footerGroups = [
   {
-    label: "Product",
+    label: "Services",
     links: [
-      { title: "Features", href: "/features" },
-      { title: "AI Team", href: "/ai-team" },
-      { title: "ROI Calculator", href: "/roi-calculator" },
-      { title: "Integration", href: "/integration" },
+      { title: "Tax", href: "#tax" },
+      { title: "VAT", href: "#vat" },
+      { title: "Accounting", href: "#accounting" },
+      { title: "RJSC", href: "#rjsc" },
     ],
   },
   {
     label: "Company",
     links: [
-      { title: "About Us", href: "/about" },
-      { title: "Contact", href: "/contact" },
-      { title: "Privacy Policy", href: "/privacy" },
-      { title: "Terms of Service", href: "/terms" },
-    ],
-  },
-  {
-    label: "Resources",
-    links: [
-      { title: "Blog", href: "/blog" },
-      { title: "Case Studies", href: "/case-studies" },
-      { title: "Documentation", href: "/docs" },
-      { title: "Support", href: "/support" },
-    ],
-  },
-  {
-    label: "Social Links",
-    links: [
-      { title: "Facebook", href: "#", icon: FacebookIcon },
-      { title: "Instagram", href: "#", icon: InstagramIcon },
-      { title: "Youtube", href: "#", icon: YoutubeIcon },
-      { title: "LinkedIn", href: "#", icon: LinkedinIcon },
+      { title: "About Us", href: "#about" },
+      { title: "Contact", href: "#contact" },
     ],
   },
 ]
 
 export function Footer() {
   return (
-    <footer className="md:rounded-t-6xl relative w-full max-w-6xl mx-auto flex flex-col items-center justify-center rounded-t-4xl border-t bg-[radial-gradient(35%_128px_at_50%_0%,theme(backgroundColor.white/8%),transparent)] px-6 py-12 lg:py-16">
-      <div className="bg-foreground/20 absolute top-0 right-1/2 left-1/2 h-px w-1/3 -translate-x-1/2 -translate-y-1/2 rounded-full blur" />
-
-      <div className="grid w-full gap-8 xl:grid-cols-3 xl:gap-8">
-        <AnimatedContainer className="space-y-4">
-          <Image src="/images/cliste-logo.png" alt="Cliste Logo" width={64} height={64} className="size-16" />
-          <div className="text-muted-foreground mt-8 text-sm md:mt-0 md:block hidden">
-            <p>© {new Date().getFullYear()} Cliste. All rights reserved.</p>
-          </div>
+    <footer id="contact-details" className="relative mx-auto mt-24 flex w-full max-w-6xl flex-col rounded-t-[2rem] border-t border-white/10 bg-[radial-gradient(35%_128px_at_50%_0%,theme(backgroundColor.white/8%),transparent)] px-6 py-10 lg:py-14">
+      <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+        <AnimatedContainer className="flex flex-col gap-4">
+          <Link href="#home" className="inline-flex w-fit items-center gap-3 text-white">
+            <span className="flex size-11 items-center justify-center rounded-full border border-teal-200/25 bg-teal-800/40 text-sm font-bold tracking-wide">ZA</span>
+            <span className="text-base font-semibold">Zahir &amp; Associate</span>
+          </Link>
+          <p className="max-w-xs text-sm leading-relaxed text-white/55">Professional Support for Corporate Compliance</p>
+          <p className="text-sm text-white/70">Md. Zahirul Islam <span className="text-white/45">· Proprietor</span></p>
         </AnimatedContainer>
 
-        <div className="mt-10 grid grid-cols-2 gap-8 md:grid-cols-4 xl:col-span-2 xl:mt-0">
-          {footerLinks.map((section, index) => (
-            <AnimatedContainer key={section.label} delay={0.1 + index * 0.1}>
-              <div className="mb-10 md:mb-0">
-                <h3 className="text-xs">{section.label}</h3>
-                <ul className="text-muted-foreground mt-4 space-y-2 text-sm">
-                  {section.links.map((link) => (
-                    <li key={link.title}>
-                      <a
-                        href={link.href}
-                        className="hover:text-foreground inline-flex items-center transition-all duration-300"
-                      >
-                        {link.icon && <link.icon className="me-1 size-4" />}
-                        {link.title}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+        <div className="grid grid-cols-2 gap-8 sm:col-span-1 lg:col-span-2 lg:justify-end">
+          {footerGroups.map((group, index) => (
+            <AnimatedContainer key={group.label} delay={0.1 + index * 0.1}>
+              <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-white/80">{group.label}</h3>
+              <ul className="flex flex-col gap-3 text-sm text-white/55">
+                {group.links.map((link) => (
+                  <li key={link.title}>
+                    <Link href={link.href} className="transition-colors hover:text-teal-200">{link.title}</Link>
+                  </li>
+                ))}
+              </ul>
             </AnimatedContainer>
           ))}
         </div>
       </div>
-
-      <div className="md:hidden mt-8 text-center space-y-2">
-        <p className="text-muted-foreground text-sm">© {new Date().getFullYear()} Cliste. All rights reserved.</p>
-        <p className="text-muted-foreground text-xs">Web Development by Humexa</p>
-      </div>
-
-      <div className="hidden md:block mt-8 pt-6 border-t border-foreground/10 w-full">
-        <p className="text-muted-foreground text-xs text-center">Web Development by Humexa</p>
+      <div className="mt-10 border-t border-white/10 pt-5 text-center text-xs text-white/45">
+        © {new Date().getFullYear()} Zahir &amp; Associate. All rights reserved.
       </div>
     </footer>
   )
@@ -106,26 +59,14 @@ export function Footer() {
 
 type ViewAnimationProps = {
   delay?: number
-  className?: ComponentProps<typeof motion.div>["className"]
+  className?: string
   children: ReactNode
 }
 
 function AnimatedContainer({ className, delay = 0.1, children }: ViewAnimationProps) {
-  const shouldReduceMotion = useReducedMotion()
-
-  if (shouldReduceMotion) {
-    return children
-  }
-
   return (
-    <motion.div
-      initial={{ filter: "blur(4px)", translateY: -8, opacity: 0 }}
-      whileInView={{ filter: "blur(0px)", translateY: 0, opacity: 1 }}
-      viewport={{ once: true }}
-      transition={{ delay, duration: 0.8 }}
-      className={className}
-    >
+    <div className={`animate-fade-in-trust ${className ?? ""}`} style={{ animationDelay: `${delay}s` }}>
       {children}
-    </motion.div>
+    </div>
   )
 }

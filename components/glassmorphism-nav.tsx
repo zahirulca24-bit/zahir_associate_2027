@@ -1,15 +1,17 @@
 "use client"
 
-import { useState, useEffect, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Menu, X, ArrowRight } from "lucide-react"
-import Image from "next/image"
 import Link from "next/link"
 
 const navigation = [
-  { name: "Dentists", href: "#features" },
-  { name: "Barbers & Salons", href: "#ai-team" },
-  { name: "Restaurants", href: "#testimonials" },
-  { name: "Car Dealerships", href: "/car-dealerships" },
+  { name: "Home", href: "#home" },
+  { name: "Tax", href: "#tax" },
+  { name: "VAT", href: "#vat" },
+  { name: "Accounting", href: "#accounting" },
+  { name: "RJSC", href: "#rjsc" },
+  { name: "About Us", href: "#about" },
+  { name: "Contact", href: "#contact" },
 ]
 
 export function GlassmorphismNav() {
@@ -19,241 +21,106 @@ export function GlassmorphismNav() {
   const lastScrollY = useRef(0)
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setHasLoaded(true)
-    }, 100)
-
+    const timer = setTimeout(() => setHasLoaded(true), 100)
     const controlNavbar = () => {
-      if (typeof window !== "undefined") {
-        const currentScrollY = window.scrollY
-
-        console.log("[v0] Scroll event - currentScrollY:", currentScrollY, "lastScrollY:", lastScrollY.current)
-
-        // Only hide/show after scrolling past 50px to avoid flickering at top
-        if (currentScrollY > 50) {
-          if (currentScrollY > lastScrollY.current && currentScrollY - lastScrollY.current > 5) {
-            // Scrolling down - hide navbar
-            console.log("[v0] Hiding navbar - scrolling down")
-            setIsVisible(false)
-          } else if (lastScrollY.current - currentScrollY > 5) {
-            // Scrolling up - show navbar
-            console.log("[v0] Showing navbar - scrolling up")
-            setIsVisible(true)
-          }
-        } else {
-          // Always show navbar when near top
-          console.log("[v0] Showing navbar - near top")
-          setIsVisible(true)
-        }
-
-        lastScrollY.current = currentScrollY
+      const currentScrollY = window.scrollY
+      if (currentScrollY > 50) {
+        if (currentScrollY > lastScrollY.current + 5) setIsVisible(false)
+        else if (lastScrollY.current > currentScrollY + 5) setIsVisible(true)
+      } else {
+        setIsVisible(true)
       }
+      lastScrollY.current = currentScrollY
     }
 
-    if (typeof window !== "undefined") {
-      window.addEventListener("scroll", controlNavbar, { passive: true })
-      console.log("[v0] Scroll listener added")
-
-      return () => {
-        window.removeEventListener("scroll", controlNavbar)
-        clearTimeout(timer)
-        console.log("[v0] Scroll listener removed")
-      }
+    window.addEventListener("scroll", controlNavbar, { passive: true })
+    return () => {
+      window.removeEventListener("scroll", controlNavbar)
+      clearTimeout(timer)
     }
-
-    return () => clearTimeout(timer)
-  }, []) // Removed lastScrollY dependency to prevent infinite re-renders
-
-  const scrollToTop = () => {
-    console.log("[v0] Scrolling to top")
-    window.scrollTo({ top: 0, behavior: "smooth" })
-  }
+  }, [])
 
   const scrollToSection = (href: string) => {
-    if (href.startsWith("/")) {
-      return
-    }
-
-    console.log("[v0] Attempting to scroll to:", href)
-    const element = document.querySelector(href)
-    if (element) {
-      console.log("[v0] Found element:", element)
-
-      const rect = element.getBoundingClientRect()
-      const currentScrollY = window.pageYOffset || document.documentElement.scrollTop
-      const elementAbsoluteTop = rect.top + currentScrollY
-      const navbarHeight = 100
-      const targetPosition = Math.max(0, elementAbsoluteTop - navbarHeight)
-
-      console.log("[v0] Element rect.top:", rect.top)
-      console.log("[v0] Current scroll position:", currentScrollY)
-      console.log("[v0] Element absolute top:", elementAbsoluteTop)
-      console.log("[v0] Target scroll position:", targetPosition)
-
-      window.scrollTo({
-        top: targetPosition,
-        behavior: "smooth",
-      })
-    } else {
-      console.log("[v0] Element not found for:", href)
-    }
+    document.querySelector(href)?.scrollIntoView({ behavior: "smooth", block: "start" })
     setIsOpen(false)
   }
 
   return (
-    <>
-      <nav
-        className={`fixed top-4 md:top-8 left-1/2 -translate-x-1/2 z-50 transition-all duration-500 ${
-          isVisible ? "translate-y-0 opacity-100" : "-translate-y-20 md:-translate-y-24 opacity-0"
-        } ${hasLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}
-        style={{
-          transition: hasLoaded ? "all 0.5s ease-out" : "opacity 0.8s ease-out, transform 0.8s ease-out",
-        }}
-      >
-        {/* Main Navigation */}
-        <div className="w-[90vw] max-w-xs md:max-w-4xl mx-auto">
-          <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-4 py-3 md:px-6 md:py-2">
-            <div className="flex items-center justify-between">
-              {/* Logo */}
-              <Link
-                href="/"
-                className="flex items-center hover:scale-105 transition-transform duration-200 cursor-pointer"
-              >
-                <div className="w-10 h-10 md:w-12 md:h-12 flex items-center justify-center">
-                  <Image
-                    src="/images/cliste-logo.png"
-                    alt="Cliste"
-                    width={40}
-                    height={40}
-                    className="w-full h-full object-contain"
-                  />
-                </div>
-              </Link>
+    <nav
+      aria-label="Main navigation"
+      className={`fixed left-1/2 top-4 z-50 -translate-x-1/2 transition-all duration-500 md:top-6 ${
+        isVisible && hasLoaded ? "translate-y-0 opacity-100" : "-translate-y-20 opacity-0"
+      }`}
+    >
+      <div className="mx-auto w-[94vw] max-w-6xl">
+        <div className="rounded-full border border-white/20 bg-slate-950/45 px-3 py-2 shadow-lg shadow-black/10 backdrop-blur-xl sm:px-5">
+          <div className="flex items-center justify-between gap-3">
+            <Link href="#home" onClick={() => scrollToSection("#home")} className="flex shrink-0 items-center gap-2.5 text-white transition-transform hover:scale-[1.02]">
+              <span className="flex size-9 items-center justify-center rounded-full border border-teal-200/30 bg-teal-700/70 text-xs font-bold tracking-wide text-white">ZA</span>
+              <span className="text-left text-xs font-semibold leading-tight">Zahir &amp; Associate</span>
+            </Link>
 
-              {/* Desktop Navigation */}
-              <div className="hidden md:flex items-center space-x-8">
-                {navigation.map((item) =>
-                  item.href.startsWith("/") ? (
-                    <Link
-                      key={item.name}
-                      href={item.href}
-                      className="text-white/80 hover:text-white hover:scale-105 transition-all duration-200 font-medium cursor-pointer"
-                    >
-                      {item.name}
-                    </Link>
-                  ) : (
-                    <button
-                      key={item.name}
-                      onClick={() => scrollToSection(item.href)}
-                      className="text-white/80 hover:text-white hover:scale-105 transition-all duration-200 font-medium cursor-pointer"
-                    >
-                      {item.name}
-                    </button>
-                  ),
-                )}
-              </div>
-
-              {/* Desktop CTA Button */}
-              <div className="hidden md:block">
+            <div className="hidden items-center gap-4 lg:flex xl:gap-5">
+              {navigation.map((item) => (
                 <button
-                  className="relative bg-white hover:bg-gray-50 text-black font-medium px-6 py-2 rounded-full flex items-center transition-all duration-300 hover:scale-105 hover:shadow-lg cursor-pointer group"
-                  onClick={() => scrollToSection("#contact")}
+                  key={item.name}
+                  onClick={() => scrollToSection(item.href)}
+                  className="whitespace-nowrap text-xs font-medium text-white/75 transition-colors hover:text-teal-200 xl:text-sm"
                 >
-                  <span className="mr-2">Get Started</span>
-                  <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
+                  {item.name}
                 </button>
-              </div>
+              ))}
+            </div>
 
-              {/* Mobile Menu Button */}
+            <Link
+              href="#contact"
+              onClick={() => scrollToSection("#contact")}
+              className="hidden shrink-0 items-center rounded-full bg-white px-4 py-2 text-xs font-semibold text-slate-950 transition-all hover:scale-105 hover:bg-teal-50 lg:inline-flex"
+            >
+              Get Consultation
+              <ArrowRight aria-hidden="true" className="ml-1.5 size-4" />
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => setIsOpen((open) => !open)}
+              aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={isOpen}
+              className="flex size-9 items-center justify-center rounded-full text-white transition-colors hover:bg-white/10 lg:hidden"
+            >
+              {isOpen ? <X aria-hidden="true" className="size-5" /> : <Menu aria-hidden="true" className="size-5" />}
+            </button>
+          </div>
+        </div>
+
+        <div
+          className={`mt-2 rounded-2xl border border-white/20 bg-slate-950/75 p-3 shadow-xl backdrop-blur-xl transition-all duration-300 lg:hidden ${
+            isOpen ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-3 opacity-0"
+          }`}
+          aria-hidden={!isOpen}
+        >
+          <div className="flex flex-col gap-1">
+            {navigation.map((item) => (
               <button
-                onClick={() => setIsOpen(!isOpen)}
-                className="md:hidden text-white hover:scale-110 transition-transform duration-200 cursor-pointer"
+                key={item.name}
+                onClick={() => scrollToSection(item.href)}
+                tabIndex={isOpen ? 0 : -1}
+                className="rounded-xl px-3 py-2.5 text-left text-sm font-medium text-white/80 transition-colors hover:bg-white/10 hover:text-teal-200"
               >
-                <div className="relative w-6 h-6">
-                  <Menu
-                    size={24}
-                    className={`absolute inset-0 transition-all duration-300 ${
-                      isOpen ? "opacity-0 rotate-180 scale-75" : "opacity-100 rotate-0 scale-100"
-                    }`}
-                  />
-                  <X
-                    size={24}
-                    className={`absolute inset-0 transition-all duration-300 ${
-                      isOpen ? "opacity-100 rotate-0 scale-100" : "opacity-0 -rotate-180 scale-75"
-                    }`}
-                  />
-                </div>
+                {item.name}
               </button>
-            </div>
+            ))}
+            <Link
+              href="#contact"
+              onClick={() => scrollToSection("#contact")}
+              tabIndex={isOpen ? 0 : -1}
+              className="mt-1 inline-flex items-center justify-center rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-950"
+            >
+              Get Consultation <ArrowRight aria-hidden="true" className="ml-2 size-4" />
+            </Link>
           </div>
         </div>
-
-        <div className="md:hidden relative">
-          {/* Backdrop overlay */}
-          <div
-            className={`fixed inset-0 bg-black/20 backdrop-blur-sm transition-all duration-300 ${
-              isOpen ? "opacity-100" : "opacity-0 pointer-events-none"
-            }`}
-            onClick={() => setIsOpen(false)}
-            style={{ top: "0", left: "0", right: "0", bottom: "0", zIndex: -1 }}
-          />
-
-          {/* Menu container */}
-          <div
-            className={`mt-2 w-[90vw] max-w-xs mx-auto transition-all duration-500 ease-out transform-gpu ${
-              isOpen ? "opacity-100 translate-y-0 scale-100" : "opacity-0 -translate-y-8 scale-95 pointer-events-none"
-            }`}
-          >
-            <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 shadow-2xl">
-              <div className="flex flex-col space-y-1">
-                {navigation.map((item, index) =>
-                  item.href.startsWith("/") ? (
-                    <Link
-                      key={item.name}
-                      href={item.href}
-                      className={`text-white/80 hover:text-white hover:bg-white/10 rounded-lg px-3 py-3 text-left transition-all duration-300 font-medium cursor-pointer transform hover:scale-[1.02] hover:translate-x-1 ${
-                        isOpen ? "animate-mobile-menu-item" : ""
-                      }`}
-                      style={{
-                        animationDelay: isOpen ? `${index * 80 + 100}ms` : "0ms",
-                      }}
-                      onClick={() => setIsOpen(false)}
-                    >
-                      {item.name}
-                    </Link>
-                  ) : (
-                    <button
-                      key={item.name}
-                      onClick={() => scrollToSection(item.href)}
-                      className={`text-white/80 hover:text-white hover:bg-white/10 rounded-lg px-3 py-3 text-left transition-all duration-300 font-medium cursor-pointer transform hover:scale-[1.02] hover:translate-x-1 ${
-                        isOpen ? "animate-mobile-menu-item" : ""
-                      }`}
-                      style={{
-                        animationDelay: isOpen ? `${index * 80 + 100}ms` : "0ms",
-                      }}
-                    >
-                      {item.name}
-                    </button>
-                  ),
-                )}
-                <div className="h-px bg-white/10 my-2" />
-                <button
-                  className={`relative bg-white hover:bg-gray-50 text-black font-medium px-6 py-3 rounded-full flex items-center transition-all duration-300 hover:scale-105 hover:shadow-lg cursor-pointer group transform ${
-                    isOpen ? "animate-mobile-menu-item" : ""
-                  }`}
-                  style={{
-                    animationDelay: isOpen ? `${navigation.length * 80 + 150}ms` : "0ms",
-                  }}
-                  onClick={() => scrollToSection("#contact")}
-                >
-                  <span className="mr-2">Get Started</span>
-                  <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </nav>
-    </>
+      </div>
+    </nav>
   )
 }
