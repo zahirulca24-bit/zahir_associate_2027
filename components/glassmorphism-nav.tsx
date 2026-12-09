@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import Image from "next/image"
 import { Menu, X, ArrowRight } from "lucide-react"
 import Link from "next/link"
 
@@ -53,11 +54,13 @@ export function GlassmorphismNav() {
       }`}
     >
       <div className="mx-auto w-[94vw] max-w-6xl">
-        <div className="rounded-full border border-white/20 bg-slate-950/45 px-3 py-2 shadow-lg shadow-black/10 backdrop-blur-xl sm:px-5">
+        <div className="rounded-full border border-white/20 bg-slate-950/90 px-3 py-2 shadow-lg shadow-black/20 backdrop-blur-xl sm:px-5">
           <div className="flex items-center justify-between gap-3">
-            <Link href="#home" onClick={() => scrollToSection("#home")} className="flex shrink-0 items-center gap-2.5 text-white transition-transform hover:scale-[1.02]">
-              <span className="flex size-9 items-center justify-center rounded-full border border-teal-200/30 bg-teal-700/70 text-xs font-bold tracking-wide text-white">ZA</span>
-              <span className="text-left text-xs font-semibold leading-tight">Zahir &amp; Associate</span>
+            <Link href="#home" onClick={() => scrollToSection("#home")} aria-label="Zahir & Associate home" className="flex shrink-0 items-center rounded-full pr-2 text-white transition-transform hover:scale-[1.02]">
+              <span className="flex items-center gap-1.5 rounded-full bg-white px-2 py-1">
+                <Image src="/images/za-logo.png" alt="" aria-hidden="true" width={56} height={36} priority className="h-9 w-14 object-contain" />
+                <Image src="/images/za-wordmark.png" alt="" aria-hidden="true" width={116} height={48} priority className="h-11 w-28 object-contain" />
+              </span>
             </Link>
 
             <div className="hidden items-center gap-4 lg:flex xl:gap-5">

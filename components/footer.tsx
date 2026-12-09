@@ -1,6 +1,7 @@
 "use client"
 
 import type { ReactNode } from "react"
+import Image from "next/image"
 import Link from "next/link"
 
 const footerGroups = [
@@ -27,9 +28,9 @@ export function Footer() {
     <footer id="contact-details" className="relative mx-auto mt-24 flex w-full max-w-6xl flex-col rounded-t-[2rem] border-t border-white/10 bg-[radial-gradient(35%_128px_at_50%_0%,theme(backgroundColor.white/8%),transparent)] px-6 py-10 lg:py-14">
       <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
         <AnimatedContainer className="flex flex-col gap-4">
-          <Link href="#home" className="inline-flex w-fit items-center gap-3 text-white">
-            <span className="flex size-11 items-center justify-center rounded-full border border-teal-200/25 bg-teal-800/40 text-sm font-bold tracking-wide">ZA</span>
-            <span className="text-base font-semibold">Zahir &amp; Associate</span>
+          <Link href="#home" aria-label="Zahir & Associate home" className="inline-flex w-fit items-center gap-3 rounded-xl bg-white/95 px-3 py-2 text-white">
+            <Image src="/images/za-logo.png" alt="" aria-hidden="true" width={64} height={42} className="h-10 w-16 object-contain" />
+            <Image src="/images/za-wordmark.png" alt="" aria-hidden="true" width={132} height={54} className="h-12 w-32 object-contain" />
           </Link>
           <p className="max-w-xs text-sm leading-relaxed text-white/55">Professional Support for Corporate Compliance</p>
           <p className="text-sm text-white/70">Md. Zahirul Islam <span className="text-white/45">· Proprietor</span></p>
