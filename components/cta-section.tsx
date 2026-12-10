@@ -1,56 +1,41 @@
 "use client"
 
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
+import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 
 export function CTASection() {
   const sectionRef = useRef<HTMLElement>(null)
+  const [isVisible, setIsVisible] = useState(false)
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const elements = entry.target.querySelectorAll(".fade-in-element")
-            elements.forEach((element, index) => {
-              setTimeout(() => {
-                element.classList.add("animate-fade-in-up")
-              }, index * 200)
-            })
-          }
-        })
-      },
-      { threshold: 0.1 },
-    )
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current)
-    }
-
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) setIsVisible(true)
+    }, { threshold: 0.1 })
+    if (sectionRef.current) observer.observe(sectionRef.current)
     return () => observer.disconnect()
   }, [])
 
   return (
-    <section id="contact" ref={sectionRef} className="relative py-8 px-4 sm:px-6 lg:px-8 mb-32">
-      <div className="relative max-w-4xl mx-auto">
-        <div className="fade-in-element opacity-0 translate-y-8 transition-all duration-1000 ease-out text-center p-8 md:p-10 rounded-3xl border border-white/20 bg-[radial-gradient(35%_128px_at_50%_0%,theme(backgroundColor.white/15%),theme(backgroundColor.white/5%))]">
-          <h3 className="text-2xl md:text-3xl lg:text-4xl font-light text-white mb-6 text-balance leading-tight">
-            Ready to transform your business's{" "}
-            <span className="font-medium italic bg-gradient-to-r from-white to-slate-200 bg-clip-text text-transparent">
-              customer engagement
-            </span>
-            ?
-          </h3>
-          <p className="text-lg text-white/70 mb-8 max-w-2xl mx-auto leading-relaxed">
-            Join hundreds of businesses already using AI to capture more leads and increase sales.
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
-            <button className="group inline-flex items-center gap-3 px-8 py-4 md:px-12 md:py-6 bg-gradient-to-r from-white to-slate-100 text-slate-900 rounded-full font-semibold text-base md:text-lg hover:from-slate-50 hover:to-slate-200 transition-all duration-300 hover:scale-105 shadow-2xl">
-              Get Your Demo Today
-              <ArrowRight className="w-5 h-5 md:w-6 md:h-6 group-hover:translate-x-1 transition-transform duration-200" />
-            </button>
+    <section id="contact" ref={sectionRef} className="relative scroll-mt-28 px-4 py-8 sm:px-6 sm:py-12">
+      <div className="mx-auto max-w-4xl">
+        <div className={`rounded-3xl border border-white/15 bg-slate-950/30 p-8 text-center shadow-2xl backdrop-blur-xl transition-all duration-1000 md:p-12 ${isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"}`}>
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-amber-200/15 bg-amber-700/10 px-4 py-2 text-sm font-medium text-amber-100/90">
+            Professional support, clearly explained
           </div>
+          <h2 className="mb-5 text-balance text-3xl font-semibold leading-tight text-white sm:text-4xl">
+            Let&apos;s make your next compliance step clear.
+          </h2>
+          <p className="mx-auto mb-8 max-w-2xl text-base leading-relaxed text-white/65 sm:text-lg">
+            Speak with Md. Zahirul Islam about the accounting, tax, VAT or RJSC support your business needs.
+          </p>
+          <Link
+            href="#contact-details"
+            className="group inline-flex items-center rounded-full bg-teal-600 px-8 py-4 text-base font-semibold text-white shadow-lg transition-all duration-300 hover:scale-105 hover:bg-teal-500"
+          >
+            Get Consultation
+            <ArrowRight aria-hidden="true" className="ml-2 size-5 transition-transform group-hover:translate-x-1" />
+          </Link>
         </div>
       </div>
     </section>
